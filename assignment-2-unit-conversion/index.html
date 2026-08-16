@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Unit Conversion System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav-bar">
+      <a href="../index.html" class="logo">Unit<span>Convert</span></a>
+      <ul class="nav-links">
+        <li><a href="../index.html">Home</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <a class="back-to-hub" href="../index.html">&larr; Back to Assignments</a>
+
+  <main class="container">
+    <h2 class="section-title">Unit Conversion System</h2>
+
+    <div class="tool-card">
+      <label for="value">Value</label>
+      <input type="number" id="value" placeholder="Enter a number">
+
+      <label for="conversion">Conversion</label>
+      <select id="conversion">
+        <option value="cmToM">Centimeters (cm) to Meters (m)</option>
+        <option value="kmToM">Kilometers (km) to Meters (m)</option>
+        <option value="kgToG">Kilograms (kg) to Grams (g)</option>
+      </select>
+
+      <button class="btn" onclick="giveResult()">Convert</button>
+
+      <div id="result" class="result"></div>
+    </div>
+  </main>
+
+  <footer class="footer-minimal">
+    &copy; 2026 Bassey, Etoroabasi Sunday — Unit Conversion System
+  </footer>
+
+  <script>
+    function giveResult(){
+
+        let value = parseFloat(document.getElementById("value").value);
+        let type = document.getElementById("conversion").value;
+        let answer = "";
+
+        if(isNaN(value)){
+            document.getElementById("result").innerHTML = "Please enter a valid number.";
+            return;
+        }
+
+        switch(type){
+
+            case "cmToM":
+                answer = value / 100 + " m";
+                break;
+
+            case "kmToM":
+                answer = value * 1000 + " m";
+                break;
+
+            case "kgToG":
+                answer = value * 1000 + " g";
+                break;
+        }
+
+        document.getElementById("result").innerHTML = "Result: " + answer;
+
+    }
+  </script>
+</body>
+</html>

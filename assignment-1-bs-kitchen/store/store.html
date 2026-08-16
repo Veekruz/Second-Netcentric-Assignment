@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>B's Store</title>
+    <link rel="stylesheet" href="store.css" />
+  </head>
+
+  <body>
+    <header>
+      <h1>B's Kitchen Store</h1>
+    </header>
+
+    <nav>
+      <a href="../index.html">&larr; Back to B's Kitchen</a>
+    </nav>
+
+    <section class="hero">
+      <h2>Welcome to B's Store</h2>
+      <p>Quality foods at affordable prices.</p>
+    </section>
+
+    <section id="products">
+      <h2>Our Meals</h2>
+
+      <div class="products">
+        <div class="card">
+          <h3>Rice and Stew</h3>
+          <p>Price: ₦2,000</p>
+          <button onclick="addToCart('Rice and Stew', 2000)">Add to Cart</button>
+        </div>
+
+        <div class="card">
+          <h3>Afang Soup</h3>
+          <p>Price: ₦4,000</p>
+          <button onclick="addToCart('Afang Soup', 4000)">Add to Cart</button>
+        </div>
+
+        <div class="card">
+          <h3>Jollof Rice</h3>
+          <p>Price: ₦3,000</p>
+          <button onclick="addToCart('Jollof Rice', 3000)">Add to Cart</button>
+        </div>
+
+        <div class="card">
+          <h3>Beans</h3>
+          <p>Price: ₦1,500</p>
+          <button onclick="addToCart('Beans', 1500)">Add to Cart</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="cart">
+      <h2>Your Cart</h2>
+
+      <p id="cartItems">No items added yet.</p>
+      <p id="cartTotal"></p>
+      <button id="clearCartBtn" onclick="clearCart()">Clear Cart</button>
+    </section>
+
+    <section id="contact">
+      <h2>Contact Us</h2>
+
+      <p>Email: etoroabasibassey2006@gmail.com</p>
+      <p>Phone: 07089828558</p>
+    </section>
+
+    <footer>
+      <p>© 2026 B's Store | All Rights Reserved</p>
+    </footer>
+
+    <script src="store.js"></script>
+  </body>
+</html>

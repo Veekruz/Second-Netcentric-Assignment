@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bassey, Etoroabasi Sunday — Netcentric Assignments</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <nav class="nav-bar">
+        <a href="index.html" class="logo">Etoroabasi<span> Sunday</span></a>
+        <ul class="nav-links">
+          <li><a href="#assignments">Assignments</a></li>
+          <li><a href="#comments">Comments</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" style="background-image: linear-gradient(rgba(74,51,45,0.55), rgba(74,51,45,0.7));">
+        <div class="hero-content container">
+          <span class="eyebrow">Student Portfolio</span>
+          <h1>Bassey, Etoroabasi Sunday</h1>
+          <p class="tagline">AK23/PHS/CSC/DE/060</p>
+          <div class="hero-buttons">
+            <a href="#assignments" class="btn">View Assignments</a>
+            <a href="#comments" class="btn btn-outline">Leave a Comment</a>
+          </div>
+        </div>
+      </section>
+
+      <div class="container">
+        <section id="assignments">
+          <h2 class="section-title">Assignments</h2>
+
+          <div class="grid-3">
+            <div class="card">
+              <span class="card-number">01</span>
+              <img src="https://placehold.co/600x400/B5713C/ffffff?text=B%27s+Kitchen" alt="B's Kitchen website preview">
+              <div class="card-content">
+                <h4>Assignment 1</h4>
+                <p>B's Kitchen Restaurant Website</p>
+                <a class="btn" href="assignment-1-bs-kitchen/index.html">Open Project</a>
+              </div>
+            </div>
+
+            <div class="card">
+              <span class="card-number">02</span>
+              <img src="https://placehold.co/600x400/6B4D44/ffffff?text=Unit+Conversion" alt="Unit conversion system preview">
+              <div class="card-content">
+                <h4>Assignment 2</h4>
+                <p>Unit Conversion System</p>
+                <a class="btn" href="assignment-2-unit-conversion/index.html">Open Project</a>
+              </div>
+            </div>
+
+            <div class="card">
+              <span class="card-number">03</span>
+              <img src="https://placehold.co/600x400/C49A6C/ffffff?text=Registration" alt="Student registration system preview">
+              <div class="card-content">
+                <h4>Assignment 3</h4>
+                <p>Student Registration System</p>
+                <a class="btn" href="assignment-3-student-registration/index.html">Open Project</a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="comments" class="why-us">
+          <h2 class="section-title">Leave a Comment</h2>
+          <p style="max-width: 55ch; margin: -1.5rem auto 2rem;">Please leave your comments below.</p>
+
+          <form id="comment-form" class="comment-form" novalidate>
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" placeholder="Enter your full name" required />
+
+            <label for="comment">Comment</label>
+            <textarea id="comment" name="comment" placeholder="Write your comment here..." required></textarea>
+
+            <div id="form-status" class="form-status"></div>
+
+            <button type="submit" class="btn">Post Comment</button>
+          </form>
+
+          <p id="comments-empty" class="comments-empty">No comments yet.</p>
+          <ul id="comments-list" class="comments-list"></ul>
+        </section>
+      </div>
+    </main>
+
+    <footer class="footer-minimal">
+      &copy; 2026 Bassey, Etoroabasi Sunday — AK23/PHS/CSC/DE/060
+    </footer>
+
+    <script>
+      const form = document.getElementById("comment-form");
+      const status = document.getElementById("form-status");
+      const list = document.getElementById("comments-list");
+      const emptyNote = document.getElementById("comments-empty");
+      const STORAGE_KEY = "portfolio_comments";
+
+      function loadComments() {
+        try {
+          return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function saveComments(comments) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(comments));
+      }
+
+      function renderComments() {
+        const comments = loadComments();
+        list.innerHTML = "";
+
+        if (comments.length === 0) {
+          emptyNote.style.display = "block";
+          return;
+        }
+
+        emptyNote.style.display = "none";
+
+        comments
+          .slice()
+          .reverse()
+          .forEach((c) => {
+            const li = document.createElement("li");
+            // const date = new Date(c.date).toLocaleDateString(undefined, {
+            //   year: "numeric",
+            //   month: "short",
+            //   day: "numeric",
+            // });
+            li.innerHTML =
+              '<span class="comment-name"></span><span class="comment-date"></span>' +
+              '<p class="comment-text"></p>';
+            li.querySelector(".comment-name").textContent = c.name;
+            // li.querySelector(".comment-date").textContent = date;
+            li.querySelector(".comment-text").textContent = c.comment;
+            list.appendChild(li);
+          });
+      }
+
+      function showStatus(text, type) {
+        status.textContent = text;
+        status.className = "form-status visible " + type;
+      }
+
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+
+        const name = document.getElementById("name").value.trim();
+        const comment = document.getElementById("comment").value.trim();
+
+        if (!name || !comment) {
+          showStatus("Please fill in both your name and comment.", "error");
+          return;
+        }
+
+        const entry = { name: name, comment: comment, date: new Date().toISOString() };
+        const comments = loadComments();
+        comments.push(entry);
+        saveComments(comments);
+        renderComments();
+
+        form.reset();
+        showStatus("Thanks! Your comment has been posted.", "success");
+      });
+
+      renderComments();
+    </script>
+  </body>
+</html>
